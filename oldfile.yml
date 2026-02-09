@@ -1,0 +1,79 @@
+- name: Copy existing files from server and storing it as a backup on same path and backup path
+  hosts: UATPS42ALL
+  become: true
+  become_user: automation
+
+  vars:
+    backup_dir: "/opt/auruspay_backup/hotfixBackup/{{ ansible_date_time.date }}/adsdkds"
+    source_file1: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/adapter/request/enterprise/VTEXDSRequestBuilder.java"
+    source_file2: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/adapter/response/enterprise/VTEXDSResponseBuilder.java"
+    source_file3: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/abstractfactory/enterprise/services/ServiceGetAccountLookup.java"
+
+
+    source_dir1: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/adapter/request/enterprise/"
+    source_dir2: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/adapter/response/enterprise/"
+    source_dir3: "/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes/com/aurus/aesdk/abstractfactory/enterprise/services/"
+
+
+
+
+    file_list:
+      - src: "{{ source_file1 }}"
+        dest: "{{ backup_dir }}"
+      - src: "{{ source_file2 }}"
+        dest: "{{ backup_dir }}"
+      - src: "{{ source_file3 }}"
+        dest: "{{ backup_dir }}"
+
+
+    source_list:
+      - src: "{{ source_file1 }}"
+        dest: "{{ source_dir1 }}"
+      - src: "{{ source_file2 }}"
+        dest: "{{ source_dir2 }}"
+      - src: "{{ source_file3 }}"
+        dest: "{{ source_dir3 }}"
+
+
+
+
+  tasks:
+
+    - name: START TIME SCRIPT EXECUTION
+      shell: (date +%Y-%m-%d-%T)
+      register: startTime
+
+    - debug:
+        msg: "{{ startTime.stdout }}"
+
+    - name: Create backup directory if it doesn't exist
+      file:
+        path: "{{ backup_dir }}"
+        state: directory
+
+    - name: Copy files to backup directory
+      copy:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        remote_src: yes
+      loop: "{{ file_list }}"
+      ignore_errors: true
+
+    - name: Copy files to its origin directory with appending .java_old
+
+      copy:
+         src: "{{ item.src }}"
+         dest: "{{ item.src | regex_replace('(\\.java|jsp|xml)$', '\\g<0>_old') }}"
+         remote_src: yes
+         backup: yes
+      loop: "{{ source_list }}"
+      ignore_errors: true
+
+    - name: END TIME OF SCRIPT EXECUTION
+      shell: (date +%Y-%m-%d-%T)
+      register: endTime
+
+    - debug:
+       msg: "{{ endTime.stdout }}"
+
+
