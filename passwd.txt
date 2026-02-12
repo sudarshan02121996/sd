@@ -1,0 +1,61 @@
+Ir0nM@n$3_2k25!
+P!k@chu3l_2k25!
+S!nh@G@d_2k25!
+K3r@l@_2k25!
+Sh!vN3r!_2k25!
+Ch@rm@nd3r_2k25!
+Dh@rM@v33r_2k25!
+Ch@nDr@_2k25!
+L@p@ch@p!_2k25!
+
+S09Y2025
+xp_XcyZ5-UxCsx_w
+
+aurusgit@10.200.10.88:products/Java-AESDK/aurus-aesdk-service-enterprise/aurus-aesdk-service-enterprise.git
+*/Kohls-2025-branch
+
+port opening 69 jenkins to uatscp
+
+1)Java AESDK Cotlin Dependency checker.
+2)Java AESDK Dependency Checker.
+3)Sonar reports for all teams for quarterly review.
+4)Dependency check report for all teams for quarterly review.
+=================================================================================================================================================================================================================================================
+
+curl -u KohlsClient:redhat "http://172.31.40.50:8080/service/rest/v1/search?repository=aesdk-java&group=com.aurus.aesdk&name=aurus-aesdk-service&sort=version&direction=desc"   | grep -o 'http[^"]*\.jar' | head -1
+
+curl -u KohlsClient:redhat -O "http://172.31.40.50:8080/repository/aesdk-java/com/aurus/aesdk/aurus-aesdk-service/25.06.106.003/aurus-aesdk-service-25.06.000.007.jar"
+
+curl -u KohlsClient:redhat -O "$(curl -su KohlsClient:redhat "http://172.31.40.50:8080/service/rest/v1/search?repository=aesdk-java&group=com.aurus.aesdk&name=aurus-aesdk-service&sort=version&direction=desc" | grep -o 'http[^"]*\.jar' | head -1)"
+
+
+nexus - ansible : S!nh@G@d_2k25!
+===============================================================================================================================================================================================================================================
+192.168.190.62 app1
+192.168.191.42 app2
+http://10.180.10.25:8085/auruspay/v3/api-docs
+
+javac -cp ".:/opt/payara6/glassfish/modules/*:/opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/classes://opt/payara6/glassfish/domains/domain1/applications/aurus-adsdk-web-service/WEB-INF/lib/*" AesdkWebService.java
+
+
+curl http://10.180.10.25:8085/auruspay/v3/api-docs   -H "Accept: application/json" | jq '.' > c.json
+PS01-Payara-Ecom-Branch
+PS01-Payara-Webservice-Branch
+
+
+"MerchantOrderTraceId": {
+
+PS04-Payara-Ecom-Branch
+PS04-Payara-Webservice-Branch
+
+
+PS05-Payara-Ecom-Branch
+PS05-Payara-Webservice-Branch
+
+
+PS20-Payara-Ecom-Branch
+PS20-Payara-Webservice-Branch
+
+
+PS71-Payara-Ecom-Branch
+PS71-Payara-Webservice-Branch
